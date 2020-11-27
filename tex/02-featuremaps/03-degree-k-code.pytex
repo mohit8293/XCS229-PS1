@@ -13,8 +13,6 @@ Follow the same procedure as the previous sub-question to implement the algorith
 \caption{Polynomial regression with kernel sizes 1,2,3,5,10 and 20}
 \end{figure}
 
-Provide your explanation of the fit for each K value here:
-
 🐍
 import re
 with open('submission.tex') as f: print((re.search(r'% 📝_2c(.*?)% 📝_2c', f.read(), re.DOTALL)).group(1))

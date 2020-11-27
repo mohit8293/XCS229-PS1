@@ -5,7 +5,7 @@ dataset (a random subset of the dataset you have been using so far) with much fe
 the following file:
 %
 \begin{center}
-	\url{src/02-featuremaps/small.csv}
+	\texttt{src/small.csv}
 \end{center}
 %
 
@@ -36,8 +36,6 @@ Your plots should look similar to the following:
   \caption{Regression with other polynomial and sinusoidal features with kernel sizes 1,2,3,5,10 and 20
   on small dataset}
 \end{figure}
-
-Provide your observations of how the value of k fits the smaller training set here:\\[50pt]
 
 🐍
 import re

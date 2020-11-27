@@ -16,8 +16,6 @@ Your plot should look similar to the following:
 \caption{Polynomial regression with other features with kernel sizes 1,2,3,5,10 and 20}
 \end{figure}
 
-Provide your comparison of the fitted models here:
-
 🐍
 import re
 with open('submission.tex') as f: print((re.search(r'% 📝_2d(.*?)% 📝_2d', f.read(), re.DOTALL)).group(1))
