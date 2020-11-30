@@ -5,7 +5,7 @@ Now we extend the idea above to degree-$k$ polynomials by considering $\phi:\mat
 	\phi(x) = \left[\begin{array}{c} 1\\ x \\ x^2\\ \vdots \\x^k \end{array}\right]\in \mathbb{R}^{k+1} \label{eqn:feature-k}
 	\end{align}
 
-Follow the same procedure as the previous sub-question to implement the algorithm with $k=1,2,3,5,10,20$. To verify a correct implementation, consider creating a similar plot as in the previous sub-question, and include the the hypothesis curves for each value of $k$ with a different color. Include a legend in the plot to indicate which color is for which value of $k$.  This plot should look similar to the following:
+Ensure your code from the previous sub-question works with a general $k$.  We will use $k=1,2,3,5,10,20$ as test cases. To verify a correct implementation, autograder test case |2c-7-basic| will create a plot in |src/large-poly.png|.  This plot should look similar to the following:
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.65\linewidth]{02-featuremaps/large-poly.png}

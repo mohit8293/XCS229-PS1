@@ -20,11 +20,12 @@ class Test_2b(GradedTestCase):
     np.random.seed(42)
 
     self.train_x, self.train_y = util.load_dataset('train.csv',
-                                                   add_intercept=True)
+                                                   add_intercept=False)
 
   def compare_poly_model_fit(self, k):
     solution_model = self.run_with_solution_if_possible(submission, lambda sub_or_sol:sub_or_sol.LinearModel())
     train_phi = solution_model.create_poly(k=k, x=self.train_x)
+
     solution_model.fit(train_phi, self.train_y)
 
     model = submission.LinearModel()
@@ -44,18 +45,24 @@ class Test_2b(GradedTestCase):
     """2b-1-hidden:  Compare polynomial (degree=3) regression fit (computed theta)."""
     self.compare_poly_model_fit(k=3)
 
+  @graded()
+  def test_2(self):
+    """2b-2-basic:  Create the plot for visually verifying the student's implementation."""
+    submission.run_exp('train.csv', False, [3], 'large-poly3.png')
+    self.assertTrue(True)
+
 class Test_2c(GradedTestCase):
   def setUp(self):
     np.random.seed(42)
     self.train_x, self.train_y = util.load_dataset('train.csv',
-                                                   add_intercept=True)
+                                                   add_intercept=False)
   def compare_poly_model_fit(self, k):
     solution_model = self.run_with_solution_if_possible(submission, lambda sub_or_sol:sub_or_sol.LinearModel())
     train_phi = solution_model.create_poly(k=k, x=self.train_x)
-    solution_model.fit()
+    solution_model.fit(train_phi, self.train_y)
 
     model = submission.LinearModel()
-    model.fit(train_phi, train_y)
+    model.fit(train_phi, self.train_y)
 
     self.assertTrue(np.allclose(model.theta, solution_model.theta, rtol=0.2))
 
@@ -106,18 +113,24 @@ class Test_2c(GradedTestCase):
     """2c-6-hidden:  Compare polynomial (degree=20) regression fit (computed theta)."""
     self.compare_poly_model_fit(k=20)
 
+  @graded()
+  def test_7(self):
+    """2c-7-basic:  Create the plot for visually verifying the student's implementation"""
+    submission.run_exp('train.csv', False, [1, 2, 3, 5, 10, 20], 'large-poly.png')
+    self.assertTrue(True)
+
 class Test_2e(GradedTestCase):
   def setUp(self):
     np.random.seed(42)
     self.train_x, self.train_y = util.load_dataset('train.csv',
-                                                   add_intercept=True)
+                                                   add_intercept=False)
   def compare_sine_model_fit(self, k):
     solution_model = self.run_with_solution_if_possible(submission, lambda sub_or_sol:sub_or_sol.LinearModel())
     train_phi = solution_model.create_sin(k=k, x=self.train_x)
-    solution_model.fit()
+    solution_model.fit(train_phi, self.train_y)
 
     model = submission.LinearModel()
-    model.fit(train_phi, train_y)
+    model.fit(train_phi, self.train_y)
 
     self.assertTrue(np.allclose(model.theta, solution_model.theta, rtol=0.2))
 
@@ -167,6 +180,25 @@ class Test_2e(GradedTestCase):
   def test_6(self):
     """2e-6-hidden:  Compare polynomial (degree=20) regression fit (computed theta)."""
     self.compare_sine_model_fit(k=20)
+
+  @graded()
+  def test_7(self):
+    """2e-7-basic:  Create the plot for visually verifying the student's implementation"""
+    submission.run_exp('train.csv', True, [1, 2, 3, 5, 10, 20], 'large-sine.png')
+    self.assertTrue(True)
+
+class Test_2g(GradedTestCase):
+  def setUp(self):
+    np.random.seed(42)
+    self.train_x, self.train_y = util.load_dataset('train.csv',
+                                                   add_intercept=False)
+
+  @graded()
+  def test_0(self):
+    """2g-0-basic:  Create the plot for visually verifying the student's implementation"""
+    submission.run_exp('small.csv', True, [1, 2, 3, 5, 10, 20], 'small-sine.png')
+    submission.run_exp('small.csv', False, [1, 2, 3, 5, 10, 20], 'small-poly.png')
+    self.assertTrue(True)
 
 def getTestCaseForTestID(test_id):
   question, part, _ = test_id.split('-')

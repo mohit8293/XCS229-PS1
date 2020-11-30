@@ -6,7 +6,7 @@ You may have observed that it requires a relatively high degree $k$ to fit the g
 \phi(x) = \left[\begin{array}{c} 1\\ x \\ x^2\\ \vdots \\x^k \\ \sin(x) \end{array}\right]\in \mathbb{R}^{k+2} \label{eqn:feature-sine}
 \end{align}
 
-With the updated feature map, train different models for values of $k=1,2,3,5,10,20$.  To verify a correct implementation, consider plotting the resulting hypothesis curves over the data as before.
+Complete the function |create_sin()| in |src/submission.py| to implement the updated feature map.  Again, ensure your code  works with a general $k$.  We will use $k=1,2,3,5,10,20$ as test cases. To verify a correct implementation, autograder test case |2e-7-basic| will create a plot in |src/large-sine.png|.  This plot should look similar to the following:
 
 Your plot should look similar to the following:
 \begin{figure}[H]

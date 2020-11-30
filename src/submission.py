@@ -54,10 +54,10 @@ class LinearModel(object):
     """ Generates polynomial features of the input data x.
 
     Args:
-      x: np.ndarray, dtype=np.float64, shape=(n_examples,n_dim). Training inputs.
+      x: np.ndarray, dtype=np.float64, shape=(n_examples,). Training inputs.
     
     Returns: np.ndarray, dtype=np.float64, shape=(n_examples, k+1). Polynomial
-      features of x with powers 0 to k (inclusive).
+      features of x with powers 1 to k+1 (inclusive).
     """
     pass
     # *** START CODE HERE ***
@@ -71,7 +71,7 @@ class LinearModel(object):
       x: np.ndarray, dtype=np.float64, shape=(n_examples,). Training inputs.
     
     Returns: np.ndarray, dtype=np.float64, shape=(n_examples, k+2). Sine (axis
-      0) and polynomial (axes 1 to k+1) features of x with powers 0 to k
+      0) and polynomial (axes 1 to k+1) features of x with powers 1 to k+1
       (inclusive).
     """
     pass
@@ -79,11 +79,11 @@ class LinearModel(object):
     # *** END CODE HERE ***
 
 def run_exp(train_path, sine=False, ks=[1, 2, 3, 5, 10, 20], filename='plot.png'):
-  train_x,train_y=util.load_dataset(train_path,add_intercept=True)
-  plot_x = np.ones([1000, 2])
-  plot_x[:, 1] = np.linspace(-factor*np.pi, factor*np.pi, 1000)
+  train_x,train_y=util.load_dataset(train_path,add_intercept=False)
+  plot_x = np.ones([1000, 1])
+  plot_x[:, 0] = np.linspace(-factor*np.pi, factor*np.pi, 1000)
   plt.figure()
-  plt.scatter(train_x[:, 1], train_y)
+  plt.scatter(train_x, train_y)
 
   for k in ks:
       '''
@@ -95,7 +95,7 @@ def run_exp(train_path, sine=False, ks=[1, 2, 3, 5, 10, 20], filename='plot.png'
       Here plot_y are the predictions of the linear model on the plot_x data
       '''
       plt.ylim(-2, 2)
-      plt.plot(plot_x[:, 1], plot_y, label='k=%d' % k)
+      plt.plot(plot_x[:, 0], plot_y, label='k=%d' % k)
 
   plt.legend()
   plt.savefig(filename)
