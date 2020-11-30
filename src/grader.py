@@ -25,10 +25,10 @@ class Test_2b(GradedTestCase):
   def compare_poly_model_fit(self, k):
     solution_model = self.run_with_solution_if_possible(submission, lambda sub_or_sol:sub_or_sol.LinearModel())
     train_phi = solution_model.create_poly(k=k, x=self.train_x)
-    solution_model.fit()
+    solution_model.fit(train_phi, self.train_y)
 
     model = submission.LinearModel()
-    model.fit(train_phi, train_y)
+    model.fit(train_phi, self.train_y)
 
     self.assertTrue(np.allclose(model.theta, solution_model.theta, rtol=0.2))
 
@@ -106,7 +106,7 @@ class Test_2c(GradedTestCase):
     """2c-6-hidden:  Compare polynomial (degree=20) regression fit (computed theta)."""
     self.compare_poly_model_fit(k=20)
 
-class Test_2d(GradedTestCase):
+class Test_2e(GradedTestCase):
   def setUp(self):
     np.random.seed(42)
     self.train_x, self.train_y = util.load_dataset('train.csv',
@@ -123,7 +123,7 @@ class Test_2d(GradedTestCase):
 
   @graded(is_hidden=True)
   def test_0(self):
-    """2d-0-hidden:  Compare polynomial regression phi."""
+    """2e-0-hidden:  Compare polynomial regression phi."""
     solution_model = self.run_with_solution_if_possible(submission, lambda sub_or_sol:sub_or_sol.LinearModel)
     self.assertTrue(np.allclose(solution_model.create_sin(k=1, x=self.train_x),
                                 submission.LinearModel.create_sin(k=1, x=self.train_x)))
@@ -140,32 +140,32 @@ class Test_2d(GradedTestCase):
 
   @graded(is_hidden=True)
   def test_1(self):
-    """2d-1-hidden:  Compare polynomial (degree=1) regression fit (computed theta)."""
+    """2e-1-hidden:  Compare polynomial (degree=1) regression fit (computed theta)."""
     self.compare_sine_model_fit(k=1)
 
   @graded(is_hidden=True)
   def test_2(self):
-    """2d-2-hidden:  Compare polynomial (degree=2) regression fit (computed theta)."""
+    """2e-2-hidden:  Compare polynomial (degree=2) regression fit (computed theta)."""
     self.compare_sine_model_fit(k=2)
 
   @graded(is_hidden=True)
   def test_3(self):
-    """2d-3-hidden:  Compare polynomial (degree=3) regression fit (computed theta)."""
+    """2e-3-hidden:  Compare polynomial (degree=3) regression fit (computed theta)."""
     self.compare_sine_model_fit(k=3)
 
   @graded(is_hidden=True)
   def test_4(self):
-    """2d-4-hidden:  Compare polynomial (degree=5) regression fit (computed theta)."""
+    """2e-4-hidden:  Compare polynomial (degree=5) regression fit (computed theta)."""
     self.compare_sine_model_fit(k=5)
 
   @graded(is_hidden=True)
   def test_5(self):
-    """2d-5-hidden:  Compare polynomial (degree=10) regression fit (computed theta)."""
+    """2e-5-hidden:  Compare polynomial (degree=10) regression fit (computed theta)."""
     self.compare_sine_model_fit(k=10)
 
   @graded(is_hidden=True)
   def test_6(self):
-    """2d-6-hidden:  Compare polynomial (degree=20) regression fit (computed theta)."""
+    """2e-6-hidden:  Compare polynomial (degree=20) regression fit (computed theta)."""
     self.compare_sine_model_fit(k=20)
 
 def getTestCaseForTestID(test_id):
