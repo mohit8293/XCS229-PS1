@@ -41,7 +41,7 @@ class LinearModel(object):
     """ Makes a prediction given a new set of input features.
 
     Args:
-      x: np.ndarray, dtype=np.float64, shape=(n_features,). Model input.
+      x: np.ndarray, dtype=np.float64, shape=(n_examples, n_features). Model input.
 
     Returns: np.float64. Model output.
     """
