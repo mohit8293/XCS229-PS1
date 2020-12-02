@@ -57,7 +57,8 @@ class LinearModel(object):
       x: np.ndarray, dtype=np.float64, shape=(n_examples,). Training inputs.
     
     Returns: np.ndarray, dtype=np.float64, shape=(n_examples, k+1). Polynomial
-      features of x with powers 1 to k+1 (inclusive).
+      features of x with powers 1 to k+1 (inclusive).  Note that this range
+      differs from the handout.
     """
     pass
     # *** START CODE HERE ***
@@ -72,7 +73,7 @@ class LinearModel(object):
     
     Returns: np.ndarray, dtype=np.float64, shape=(n_examples, k+2). Sine (axis
       0) and polynomial (axes 1 to k+1) features of x with powers 1 to k+1
-      (inclusive).
+      (inclusive). Note that this range differs from the handout.
     """
     pass
     # *** START CODE HERE ***
