@@ -31,8 +31,8 @@ class Test_2b(GradedTestCase):
     model = submission.LinearModel()
     model.fit(train_phi, self.train_y)
 
-    self.assertTrue(np.allclose(model.theta.reshape((model.theta.size, 1)),
-                                solution_model.theta.reshape((model.theta.size, 1)),
+    self.assertTrue(np.allclose(np.ravel(model.theta),
+                                np.ravel(solution_model.theta),
                                 rtol=0.2))
 
   @graded(is_hidden=True)
@@ -66,7 +66,9 @@ class Test_2c(GradedTestCase):
     model = submission.LinearModel()
     model.fit(train_phi, self.train_y)
 
-    self.assertTrue(np.allclose(model.theta, solution_model.theta, rtol=0.2))
+    self.assertTrue(np.allclose(np.ravel(model.theta),
+                                np.ravel(solution_model.theta),
+                                rtol=0.2))
 
   @graded(is_hidden=True)
   def test_0(self):
@@ -134,7 +136,9 @@ class Test_2e(GradedTestCase):
     model = submission.LinearModel()
     model.fit(train_phi, self.train_y)
 
-    self.assertTrue(np.allclose(model.theta, solution_model.theta, rtol=0.2))
+    self.assertTrue(np.allclose(np.ravel(model.theta),
+                                np.ravel(solution_model.theta),
+                                rtol=0.2))
 
   @graded(is_hidden=True)
   def test_0(self):
