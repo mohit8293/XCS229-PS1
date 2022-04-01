@@ -106,7 +106,6 @@ def main(train_path, small_path, eval_path):
   '''
   Run all experiments
   '''
-  run_exp(train_path, False, [3], 'large-poly3.png')
   run_exp(train_path, True, [1, 2, 3, 5, 10, 20], 'large-sine.png')
   run_exp(train_path, False, [1, 2, 3, 5, 10, 20], 'large-poly.png')
   run_exp(small_path, True, [1, 2, 3, 5, 10, 20], 'small-sine.png')
