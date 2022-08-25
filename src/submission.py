@@ -32,6 +32,8 @@ class LinearModel(object):
       y: np.ndarray, dtype=np.float64, shape=(n_examples,). Outputs.
 
     Returns: Nothing
+
+    Hint: use np.dot to support a vectorized solution
     """
     pass
     # *** START CODE HERE ***
@@ -44,6 +46,8 @@ class LinearModel(object):
       x: np.ndarray, dtype=np.float64, shape=(n_examples, n_features). Model input.
 
     Returns: np.ndarray, dtype=np.float64, shape=(n_examples,). Model output.
+
+    Hint: use np.dot to support a vectorized solution
     """
     pass
     # *** START CODE HERE ***
