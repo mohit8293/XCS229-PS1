@@ -34,6 +34,5 @@
   "2g" : {"points":0.5, "question_id":"2g", "is_written":true, "is_coding":false, "is_extra_credit":false},
   "3a" : {"points":1, "question_id":"3a", "is_written":true, "is_coding":false, "is_extra_credit":false},
   "3b" : {"points":2, "question_id":"3b", "is_written":true, "is_coding":false, "is_extra_credit":false},
-  "3c" : {"points":2.5, "question_id":"3c", "is_written":true, "is_coding":false, "is_extra_credit":false},
-  "3d" : {"points":1, "question_id":"3d", "is_written":true, "is_coding":false, "is_extra_credit":false}
+  "3c" : {"points":3.5, "question_id":"3c", "is_written":true, "is_coding":false, "is_extra_credit":false}
 }
