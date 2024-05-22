@@ -8,3 +8,8 @@ parameter.
 
 \textbf{Hint:} Building upon the result in the previous sub-problem can
 simplify the derivation.
+
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_1b(.*?)% <SCPD_SUBMISSION_TAG>_1b', f.read(), re.DOTALL)).group(1))
+🐍

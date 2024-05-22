@@ -8,3 +8,8 @@ parameter.
 
 \textbf{Hint:} Start with observing that $\frac{\partial}{\partial \eta} \int
 p(y;\eta) dy = \int \frac{\partial}{\partial \eta} p(y;\eta) dy$.
+
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_1a(.*?)% <SCPD_SUBMISSION_TAG>_1a', f.read(), re.DOTALL)).group(1))
+🐍
