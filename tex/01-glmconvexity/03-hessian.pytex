@@ -9,3 +9,8 @@ the previous parts to simplify your derivations.
 
 \textbf{Hint 2:} Recall that variance of any probability distribution is
 non-negative.
+
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_1c(.*?)% <SCPD_SUBMISSION_TAG>_1c', f.read(), re.DOTALL)).group(1))
+🐍

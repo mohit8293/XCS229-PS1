@@ -5,3 +5,8 @@ corroborate your hypothesis for the misbehavior. Remember, you should address
 why your explanation does \emph{not} apply to $A$.
 
 \textbf{Hint}: The issue is not a numerical rounding or over/underflow error.
+
+🐍
+import re
+with open('submission.tex') as f: print((re.search(r'% <SCPD_SUBMISSION_TAG>_3b(.*?)% <SCPD_SUBMISSION_TAG>_3b', f.read(), re.DOTALL)).group(1))
+🐍
