@@ -15,7 +15,7 @@
 # If you want ot edit your latex live (i.e. WYSIWYG), try running the following
 # command in your tex/ directory:
 #
-# $ latexmk -pvc -jobname="A0_Solutions"
+# $ /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk -pvc -jobname="A0_Solutions"
 #
 # (Of course, substituting the "A0" for the assignment root doccument)
 #
@@ -45,7 +45,7 @@ $(THIS_ASSIGNMENT).pdf: $(TEX_DEPENDENCIES)
 	find "./" -name "*.tex" -exec sed -i '' '/.*START CODE HERE.*/,/.*END CODE HERE.*/{//!d;}' {} + ; \
 	find "./" -name "*.tex" -exec sed -i '' '/.*BEGIN_HIDE.*/,/.*END_HIDE.*/{//!d;}' {} + ; \
 	find "./" -name "*.tex" -exec sed -i '' '/SOLUTION ALERT/{N;d;}' {} + ; \
-	latexmk -jobname="$(THIS_ASSIGNMENT)" && latexmk -jobname="$(THIS_ASSIGNMENT)" -c ; \
+	/Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk -jobname="$(THIS_ASSIGNMENT)" && /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk -jobname="$(THIS_ASSIGNMENT)" -c ; \
 	cd .. ; \
 	rm -rf ./temp_tex_no_solutions
 
@@ -53,14 +53,14 @@ $(THIS_ASSIGNMENT).pdf: $(TEX_DEPENDENCIES)
 $(THIS_ASSIGNMENT)_Solutions.pdf: $(TEX_DEPENDENCIES)
 	# 1. Make the latex document (see tex/latexmakerc for options)
 	# 2. Then clean it up (if it compiles without errors)
-	cd ./tex; latexmk -jobname="$(THIS_ASSIGNMENT)_Solutions" && latexmk -jobname="$(THIS_ASSIGNMENT)_Solutions" -c
+	cd ./tex; /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk -jobname="$(THIS_ASSIGNMENT)_Solutions" && /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk -jobname="$(THIS_ASSIGNMENT)_Solutions" -c
 
 submission.pdf: $(TEX_DEPENDENCIES)
-	cd ./tex; latexmk submission.tex && latexmk submission.tex -c
+	cd ./tex; /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk submission.tex && /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk submission.tex -c
 
 clean:
-	cd ./tex; latexmk submission.tex -C
-	cd ./tex; latexmk -jobname="$(THIS_ASSIGNMENT)" -C
-	cd ./tex; latexmk -jobname="$(THIS_ASSIGNMENT)_Solutions" -C
+	cd ./tex; /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk submission.tex -C
+	cd ./tex; /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk -jobname="$(THIS_ASSIGNMENT)" -C
+	cd ./tex; /Applications/TeX/TeXShop.app/Contents/Resources/TeXShop/bin/tslatexmk/latexmk -jobname="$(THIS_ASSIGNMENT)_Solutions" -C
 	rm -f $(THIS_ASSIGNMENT)*
 	rm -rf ./temp_tex_no_solutions

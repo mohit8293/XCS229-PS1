@@ -18,15 +18,17 @@ def logistic_regression(X, Y):
     """Train a logistic regression model."""
     theta = np.zeros(X.shape[1])
     learning_rate = 0.1
+    #MSlearning_rate = 1e-18
 
     i = 0
     while True:
         i += 1
+#MS        learning_rate = 0.1/i**2
         prev_theta = theta
         grad = calc_grad(X, Y, theta)
         theta = theta + learning_rate * grad
         if i % 10000 == 0:
-            print('Finished %d iterations' % i)
+            print('Finished %d iterations' % i , learning_rate , grad , theta)
         if np.linalg.norm(prev_theta - theta) < 1e-15:
             print('Converged in %d iterations' % i)
             break

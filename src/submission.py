@@ -37,6 +37,12 @@ class LinearModel(object):
     """
     pass
     # *** START CODE HERE ***
+    x_T = np.transpose(x)
+    xT_mul_x = np.dot(x_T,x)
+    xT_mul_y =np.dot(x_T,y)
+    #using x_T x theta = x_T y
+    theta_1 = np.linalg.solve(xT_mul_x,xT_mul_y)
+    self.theta = theta_1
     # *** END CODE HERE ***
 
   def predict(self, x):
@@ -51,6 +57,11 @@ class LinearModel(object):
     """
     pass
     # *** START CODE HERE ***
+    h_x = np.dot(x,self.theta) 
+    return h_x
+
+
+
     # *** END CODE HERE ***
 
   @staticmethod
@@ -65,6 +76,13 @@ class LinearModel(object):
     """
     pass
     # *** START CODE HERE ***
+    f = []
+    for i in range(k+1):
+        f.append(x ** i)
+    pol = np.hstack(f)
+    return pol
+
+
     # *** END CODE HERE ***
 
   @staticmethod
@@ -80,6 +98,14 @@ class LinearModel(object):
     """
     pass
     # *** START CODE HERE ***
+    sf = []
+    sin_x = np.sin(x)
+    sf.append(sin_x)
+    for i in range(k+1):
+        sf.append(x ** i)
+    pol_sin = np.hstack(sf)
+    return pol_sin
+
     # *** END CODE HERE ***
 
 def run_exp(train_path, sine=False, ks=[1, 2, 3, 5, 10, 20], filename='plot.png'):
@@ -94,6 +120,16 @@ def run_exp(train_path, sine=False, ks=[1, 2, 3, 5, 10, 20], filename='plot.png'
       Our objective is to train models and perform predictions on plot_x data
       '''
       # *** START CODE HERE ***
+      model = LinearModel()
+      feature = model.create_poly(k,plot_x)
+      feature2 = model.create_poly(k,train_x)
+      print(feature2)
+      model.fit(feature2,train_y)
+      #feature = model.create_sin(k,train_x)
+      plot_y = model.predict(feature)
+
+
+
       # *** END CODE HERE ***
       '''
       Here plot_y are the predictions of the linear model on the plot_x data
